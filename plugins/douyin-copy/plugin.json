@@ -1,0 +1,12 @@
+{
+  "id": "douyin-copy",
+  "name": "抖音标题与话题模板",
+  "version": "1.0.0",
+  "description": "按赛道分组的抖音标题公式与话题搭配：国风剧情、音乐、知识口播、AI 创作。带字数约束和踩坑提示，配合 VideoAgent 的发布物料卡一起用。",
+  "author": "videoagent-plugins",
+  "homepage": "https://github.com/videoagent-plugins/videoagent-plugins",
+  "tags": ["douyin", "copywriting", "title"],
+  "type": "copy-pack",
+  "entry": "templates/titles.md",
+  "docs": "templates/topics.md"
+}
