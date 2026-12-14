@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T06:44:39.794Z",
+  "updated_at": "2026-12-14T08:02:40.142Z",
   "note": "VideoAgent 插件市场清单。安装只解压数据文件，不执行脚本。",
   "plugins": [
     {
