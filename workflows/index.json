@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-14T08:02:40.144Z",
+  "note": "VideoAgent 工作流清单，file 字段里的地址可直接粘进「导入工作流」。",
+  "workflows": [
+    {
+      "id": "wf_douyin_hook",
+      "name": "抖音前 3 秒钩子",
+      "version": "1.0.0",
+      "tagline": "把已经拍好的稿子，改成留得住人的开头",
+      "steps": 4,
+      "file": "workflows/wf_douyin_hook.json"
+    },
+    {
+      "id": "wf_guofeng_music",
+      "name": "国风音乐短片",
+      "version": "1.0.0",
+      "tagline": "按段落对齐节拍，把一首歌拆成能拍的镜头",
+      "steps": 5,
+      "file": "workflows/wf_guofeng_music.json"
+    },
+    {
+      "id": "wf_guofeng_shots",
+      "name": "国风分镜流水线",
+      "version": "1.0.0",
+      "tagline": "从一句话故事到可直接生成的分镜提示词",
+      "steps": 5,
+      "file": "workflows/wf_guofeng_shots.json"
+    }
+  ]
+}
