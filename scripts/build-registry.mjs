@@ -90,4 +90,37 @@ const registry = {
 }
 fs.writeFileSync(path.join(root, 'registry.json'), JSON.stringify(registry, null, 2) + '\n')
 console.log(`\nregistry.json 已更新，共 ${entries.length} 个插件`)
-if (!base) console.log('zip 使用相对地址（相对 registry 所在目录），可直接推到任意静态托管')
+
+// 工作流：单独出一份索引，VideoAgent「创作工作流 → 导入工作流」直接填 raw 地址即可
+const wfDir = path.join(root, 'workflows')
+if (fs.existsSync(wfDir)) {
+  const wfs = []
+  for (const f of fs.readdirSync(wfDir)) {
+    if (!f.endsWith('.json') || f === 'index.json') continue
+    const file = path.join(wfDir, f)
+    try {
+      const t = JSON.parse(fs.readFileSync(file, 'utf8'))
+      if (!t.id) {
+        console.warn(`跳过 workflows/${f}：缺少 id`)
+        continue
+      }
+      wfs.push({
+        id: String(t.id),
+        name: String(t.name || t.id),
+        version: String(t.version || '1.0.0'),
+        tagline: String(t.tagline || ''),
+        steps: Array.isArray(t.steps) ? t.steps.length : 0,
+        file: `${base ? base.replace(/\/?$/, '/') : ''}workflows/${f}`
+      })
+    } catch (e) {
+      console.warn(`跳过 workflows/${f}：JSON 解析失败 (${e.message})`)
+    }
+  }
+  wfs.sort((a, b) => a.id.localeCompare(b.id))
+  fs.writeFileSync(
+    path.join(wfDir, 'index.json'),
+    JSON.stringify({ schema: 1, updated_at: new Date().toISOString(), note: 'VideoAgent 工作流清单，file 字段里的地址可直接粘进「导入工作流」。', workflows: wfs }, null, 2) + '\n'
+  )
+  console.log(`workflows/index.json 已更新，共 ${wfs.length} 个工作流`)
+}
+if (!base) console.log('zip 与工作流使用相对地址（相对本仓库根目录），可直接推到任意静态托管')
