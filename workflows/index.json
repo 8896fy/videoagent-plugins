@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T08:02:40.144Z",
+  "updated_at": "2026-12-14T08:28:23.916Z",
   "note": "VideoAgent 工作流清单，file 字段里的地址可直接粘进「导入工作流」。",
   "workflows": [
     {
@@ -18,6 +18,14 @@
       "tagline": "按段落对齐节拍，把一首歌拆成能拍的镜头",
       "steps": 5,
       "file": "workflows/wf_guofeng_music.json"
+    },
+    {
+      "id": "wf_guofeng_philosophy",
+      "name": "古风哲理短片",
+      "version": "1.0.0",
+      "tagline": "一句古语，五个意象，一段能听完的道理",
+      "steps": 6,
+      "file": "workflows/wf_guofeng_philosophy.json"
     },
     {
       "id": "wf_guofeng_shots",
