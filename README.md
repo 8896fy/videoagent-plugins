@@ -22,6 +22,44 @@ https://raw.githubusercontent.com/<你的用户名>/videoagent-plugins/main/regi
 | `seedance-recipes` | Seedance 图生视频配方 | 运镜强度分级、表情起势-峰值-回落曲线、10 秒切片节奏 |
 | `douyin-copy` | 抖音标题与话题模板 | 按赛道分组的标题公式与话题搭配，带避坑 |
 
+## 工作流（可直接导入应用）
+
+除了插件，仓库还带几条 VideoAgent 原创工作流，走的是应用里的「创作工作流 → 导入工作流」，不需要装插件：
+
+| id | 名称 | 步骤 | 说明 |
+| --- | --- | --- | --- |
+| `wf_guofeng_shots` | 国风分镜流水线 | 5 | 定妆卡 → 节拍 → 分镜表 → 执行单 → 落成项目 |
+| `wf_guofeng_music` | 国风音乐短片 | 5 | 情绪曲线 → 时间轴 → 镜头排布 → 执行单 → 落成项目 |
+| `wf_douyin_hook` | 抖音前 3 秒钩子 | 4 | 诊断 → 三版开头 → 扩写 → 发布物料 |
+
+导入方式：打开某条工作流的 raw 地址，粘进「导入工作流」的「模板地址」框，例如：
+
+```
+https://raw.githubusercontent.com/8896fy/videoagent-plugins/main/workflows/wf_guofeng_shots.json
+```
+
+清单在 `workflows/index.json`，`node scripts/build-registry.mjs` 会一起更新它。
+
+### 工作流文件格式
+
+```json
+{
+  "id": "wf_my_flow",
+  "name": "我的工作流",
+  "tagline": "一句话说明",
+  "fields": [{ "key": "theme", "label": "主题", "kind": "textarea", "required": true }],
+  "steps": [
+    { "key": "outline", "title": "大纲", "kind": "llm", "instruction": "根据主题写 5 个镜头", "outputLabel": "大纲" }
+  ]
+}
+```
+
+- 必填：`id`、`name`、`steps`；每步要有 `key`、`title`、`instruction`
+- `kind` 只有 `llm`（调文本模型）和 `bundle`（汇总并创建项目）
+- 步骤最多 12 个，输入项最多 12 个；`id` 不能与内置工作流重名
+- 想让 `bundle` 步骤能解析出镜头，上游步骤要按 `## 镜头 1` + `提示词：` / `台词：` / `时长：` 的格式输出
+- 外部模板不会引用本地 skill 文件，导入时 `skillRefs` 会被清空（安全考虑）
+
 ## 目录结构
 
 ```
