@@ -1,0 +1,12 @@
+{
+  "id": "guofeng-shots",
+  "name": "国风分镜与运镜提示词",
+  "version": "1.0.1",
+  "description": "24 条古风/国风分镜提示词：景别、机位、运镜、光位与人物状态拆开写，可直接粘进 VideoAgent 的镜头配置。按情绪分组，适合短剧与音乐短片。",
+  "author": "videoagent-plugins",
+  "homepage": "https://github.com/videoagent-plugins/videoagent-plugins",
+  "tags": ["prompt", "guofeng", "shots", "seedance"],
+  "type": "prompt-pack",
+  "entry": "prompts/shots.json",
+  "docs": "README.md"
+}
