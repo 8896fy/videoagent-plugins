@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-14T06:44:39.794Z",
+  "note": "VideoAgent 插件市场清单。安装只解压数据文件，不执行脚本。",
+  "plugins": [
+    {
+      "id": "douyin-copy",
+      "name": "抖音标题与话题模板",
+      "version": "1.0.0",
+      "description": "按赛道分组的抖音标题公式与话题搭配：国风剧情、音乐、知识口播、AI 创作。带字数约束和踩坑提示，配合 VideoAgent 的发布物料卡一起用。",
+      "author": "videoagent-plugins",
+      "homepage": "https://github.com/videoagent-plugins/videoagent-plugins",
+      "tags": [
+        "douyin",
+        "copywriting",
+        "title"
+      ],
+      "type": "copy-pack",
+      "zip": "dist/douyin-copy-1.0.0.zip",
+      "sha256": "2d72f73fcd113dd44a430704bd974e710f7e90175ccd29e46c2d05af0728fb2c",
+      "size": 2530
+    },
+    {
+      "id": "guofeng-shots",
+      "name": "国风分镜与运镜提示词",
+      "version": "1.0.1",
+      "description": "24 条古风/国风分镜提示词：景别、机位、运镜、光位与人物状态拆开写，可直接粘进 VideoAgent 的镜头配置。按情绪分组，适合短剧与音乐短片。",
+      "author": "videoagent-plugins",
+      "homepage": "https://github.com/videoagent-plugins/videoagent-plugins",
+      "tags": [
+        "prompt",
+        "guofeng",
+        "shots",
+        "seedance"
+      ],
+      "type": "prompt-pack",
+      "zip": "dist/guofeng-shots-1.0.1.zip",
+      "sha256": "b1b6eb0476835b154f3233058e643af2910bc2d6ea3b4d4e5d7c64c77dd2c734",
+      "size": 4416
+    },
+    {
+      "id": "seedance-recipes",
+      "name": "Seedance 图生视频配方",
+      "version": "1.0.0",
+      "description": "图生视频的提示词配方：首帧图怎么配文字、运镜强度分级、表情起势-峰值-回落曲线、10 秒切片节奏表。专治「画面动了但不好看」。",
+      "author": "videoagent-plugins",
+      "homepage": "https://github.com/videoagent-plugins/videoagent-plugins",
+      "tags": [
+        "prompt",
+        "seedance",
+        "i2v",
+        "camera"
+      ],
+      "type": "prompt-pack",
+      "zip": "dist/seedance-recipes-1.0.0.zip",
+      "sha256": "51a8f2a732e4904a0011d7e123a41eac2b4c021efbde6fa1f772e1969f1c6eb5",
+      "size": 2905
+    }
+  ]
+}
