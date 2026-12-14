@@ -1,0 +1,12 @@
+{
+  "id": "seedance-recipes",
+  "name": "Seedance 图生视频配方",
+  "version": "1.0.0",
+  "description": "图生视频的提示词配方：首帧图怎么配文字、运镜强度分级、表情起势-峰值-回落曲线、10 秒切片节奏表。专治「画面动了但不好看」。",
+  "author": "videoagent-plugins",
+  "homepage": "https://github.com/videoagent-plugins/videoagent-plugins",
+  "tags": ["prompt", "seedance", "i2v", "camera"],
+  "type": "prompt-pack",
+  "entry": "prompts/i2v.md",
+  "docs": "prompts/emotion-curve.md"
+}
