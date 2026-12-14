@@ -1,0 +1,63 @@
+{
+  "id": "wf_guofeng_music",
+  "name": "国风音乐短片",
+  "icon": "🎋",
+  "color": "#2E7D5B",
+  "tagline": "按段落对齐节拍，把一首歌拆成能拍的镜头",
+  "description": "音乐短片不是“配画面的歌”，而是“用画面重讲一遍情绪”。这个流程先定情绪曲线，再按段落切时间轴，最后把镜头卡在鼓点和换气上，避免全片节奏平均。",
+  "version": "1.0.0",
+  "source": "videoagent-plugins",
+  "fields": [
+    { "key": "song", "label": "曲目 / 情绪", "kind": "textarea", "required": true, "placeholder": "例如：《落了白》副歌，古筝 + 女声，压抑到释放" },
+    { "key": "segment", "label": "使用段落", "kind": "text", "default": "副歌 30 秒", "placeholder": "主歌 / 副歌 / 桥段，以及时长" },
+    { "key": "scene", "label": "场景", "kind": "textarea", "placeholder": "雪地、旧戏台、烛火内景" },
+    { "key": "aspect", "label": "画幅", "kind": "select", "options": ["9:16", "16:9"], "default": "9:16" }
+  ],
+  "steps": [
+    {
+      "key": "emotion",
+      "title": "情绪曲线",
+      "summary": "先把整段的情绪起落画出来，再决定镜头怎么排。",
+      "kind": "llm",
+      "skillRefs": [],
+      "instruction": "根据曲目与段落，输出【情绪曲线】：\n1. 一句话定调\n2. 时间轴上的 4–6 个情绪节点（秒数 + 情绪词 + 强度 1–5）\n3. 最高点在第几秒，为什么\n4. 结尾要停在什么状态（收住/悬着/释然）\n\n不要写画面，不要写镜头。",
+      "outputLabel": "情绪曲线"
+    },
+    {
+      "key": "timeline",
+      "title": "段落时间轴",
+      "summary": "按鼓点与换气把时间轴切成可拍的小段。",
+      "kind": "llm",
+      "skillRefs": [],
+      "instruction": "把段落切成 2–5 秒的小段，输出表格：起始秒 | 结束秒 | 音乐特征（鼓点/换气/留白） | 这一小段要表达什么\n\n要求：情绪节点必须落在小段边界上；至少留 1 个 2 秒以上的空镜段。",
+      "outputLabel": "时间轴"
+    },
+    {
+      "key": "shots",
+      "title": "镜头排布",
+      "summary": "每段给一个镜头，标出景别与运镜，避免全片一个机位。",
+      "kind": "llm",
+      "skillRefs": [],
+      "instruction": "按时间轴给每段安排一个镜头，输出表格：序号 | 时长 | 景别 | 机位 | 运镜 | 画面内容 | 对应情绪\n\n硬约束：\n- 情绪最高点用最短的镜头和最强的运镜。\n- 前后相邻镜头景别必须变化。\n- 空镜只用于情绪回落，不要放在最高点。",
+      "outputLabel": "镜头排布"
+    },
+    {
+      "key": "prompts",
+      "title": "生成执行单",
+      "summary": "输出固定格式的镜头提示词，可直接被应用解析。",
+      "kind": "llm",
+      "skillRefs": [],
+      "instruction": "把镜头排布写成提示词。严格按下面的格式输出，每个镜头一个二级标题：\n\n## 镜头 1\n提示词：<首帧图提示词：景别 + 机位 + 主体 + 光线 + 场景，60–110 字>\n视频提示词：<运镜 + 一个动作 + 环境动态，40–70 字>\n台词：无\n时长：<秒数，只写数字>\n\n依此类推。不要加表格和额外说明。",
+      "outputLabel": "执行单"
+    },
+    {
+      "key": "bundle",
+      "title": "落成项目",
+      "summary": "解析镜头并创建项目，进入生成与合成。",
+      "kind": "bundle",
+      "skillRefs": [],
+      "instruction": "把执行单落成可生成的镜头，并创建项目继续生成与合成。",
+      "outputLabel": "生成物料"
+    }
+  ]
+}
